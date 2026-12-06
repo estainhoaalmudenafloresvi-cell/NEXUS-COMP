@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/C%23-.NET%208-682D91?style=for-the-badge&logo=dotnet&logoColor=white" alt="C sharp y .NET 8">
   <img src="https://img.shields.io/badge/Windows-Forms-9B6BCB?style=for-the-badge&logo=windows&logoColor=white" alt="Windows Forms">
   <img src="https://img.shields.io/badge/Database-SQL%20Server-CC6AAB?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" alt="SQL Server">
-  <img src="https://img.shields.io/badge/Status-In%20development-4A9FC2?style=for-the-badge" alt="En desarrollo">
+  <img src="https://img.shields.io/badge/Status-RC1%20%7C%20QA-CC6AAB?style=for-the-badge" alt="En desarrollo">
 </p>
 
 NEXUS es una aventura espacial en la que una exploradora debe recorrer cuatro planetas, cumplir objetivos, reunir recursos y mejorar su equipo. Este repositorio contiene la versión gráfica actual del videojuego y sus recursos, documentación y script de persistencia.
@@ -182,8 +182,40 @@ NEXUS-COMP/
 └── README.md
 ```
 
+## 🧪 Preparación para pruebas externas (RC1)
+
+Esta versión candidata se prepara para pruebas de calidad realizadas por otra persona. Antes de evaluar la persistencia SQL, cada equipo debe disponer de una instancia de SQL Server configurada.
+
+### Ejecución rápida con el código fuente
+1. Instala Visual Studio 2022 y .NET 8 SDK.
+2. Clona este repositorio y abre `NEXUS.sln`.
+3. Restaura los paquetes si Visual Studio lo solicita.
+4. Ejecuta el proyecto `NEXUS` con F5.
+
+### Compilar desde la terminal
+Desde la carpeta raíz del repositorio, ejecuta:
+```powershell
+dotnet restore NEXUS.sln
+dotnet build NEXUS.sln -c Release
+```
+También puedes ejecutar `COMPILAR_Y_EJECUTAR.bat` desde Windows.
+
+### Pruebas sugeridas para QA
+- Iniciar una expedición y recorrer los controles indicados en la tabla.
+- Guardar con F5, cerrar el juego y comprobar la opción de continuar.
+- Probar el guardado local JSON sin configurar SQL Server.
+- Para probar SQL, ejecutar el script de base de datos, configurar `NEXUS_SQL_CONNECTION` y utilizar el apartado Archivo / Base de Datos SQL.
+- Comprobar las cuatro expediciones y las opciones de la Armería.
+
+### Datos de prueba
+Se puede iniciar una partida con un nombre de exploradora de prueba, por ejemplo `NovaQA`. No se publican credenciales ni contraseñas. Para SQL, cada evaluador debe configurar su propia instancia y cadena de conexión.
+
+### Limitaciones conocidas
+- La persistencia SQL depende de la instalación y configuración de SQL Server en el equipo evaluador.
+- El audio utiliza un reproductor que no mezcla simultáneamente música ambiente y efectos.
+- La integración de algunas operaciones de administración de partidas y actualización SQL debe verificarse durante esta etapa de QA.
+- La compilación automática no sustituye las pruebas manuales del juego ni la verificación de guardado y recuperación.
+
 ## 📌 Estado del proyecto
 
-La versión gráfica y las cuatro expediciones están presentes en el código. El proyecto incluye guardado local y operaciones de persistencia SQL; la conexión SQL depende de la configuración de cada equipo.
-
-Las capturas de funcionamiento y las pruebas de guardado/carga deben obtenerse ejecutando el juego y SQL Server en el equipo correspondiente. Los bocetos son material de diseño y no sustituyen esas evidencias.
+NEXUS cuenta con la versión gráfica, cuatro expediciones, controles de juego y mecanismos de guardado local y persistencia SQL. Esta publicación es una versión candidata para pruebas externas; los puntos pendientes se registran en GitHub Issues y no deben considerarse aprobados hasta completar su verificación.
